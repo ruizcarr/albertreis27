@@ -9,11 +9,11 @@
 <meta property="og:title" content="Per a l’Albert 👑">
 <meta property="og:description" content="Una sorpresa dels Reis Mags per a l’Albert, per obrir el 6 de gener de 2027.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://albertreis28.netlify.app/">
-<meta property="og:image" content="https://albertreis28.netlify.app/assets/reis-mags-preview.jpg">
+<meta property="og:url" content="https://ruizcarr.github.io/albertreis28/">
+<meta property="og:image" content="https://ruizcarr.github.io/albertreis28/preview-albert.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
 <meta property="og:image:alt" content="Els tres Reis Mags a lloms de camells sota una estrella daurada. Per a l’Albert, 6 de gener.">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -30,7 +30,6 @@
   h1{font-size:28px;line-height:1.1;color:#1A1A1A}
   h1 span{font-size:34px}
   .sub{margin:10px 0 20px;color:#666;font-size:15px;line-height:1.4}
-  /* SOBRE */
   .envelope{
     position:relative;width:100%;aspect-ratio:1.45/1;
     background:#D94F3D;border-radius:18px;
@@ -58,10 +57,9 @@
   .tap{
     margin-top:16px;background:#1A1A1A;color:white;
     padding:13px 18px;border-radius:999px;font-weight:700;font-size:15px;
-    display:inline-block;animation:pulse 1.6s infinite;
+    display:inline-block;animation:pulse 1.6s infinite;cursor:pointer;
   }
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-  /* TARGETA */
   body.open{padding:0;background:#0D1E30}
   .open .wrap{display:none}
   .ticket{
@@ -71,7 +69,6 @@
   @media (max-aspect-ratio: 3/4){
     .ticket{object-fit:fill}
   }
-  /* TRIVIAL */
   .quiz-overlay{
     display:none;
     position:fixed;inset:0;z-index:10;
@@ -105,7 +102,7 @@
   <h1><span>👑👑👑</span><br>Per a l'Albert</h1>
   <p class="sub">Els Reis han deixat alguna cosa per a tu...<br>No l'obris fins al 6 de gener!</p>
 
-  <div class="envelope" id="envelope" onclick="mostrarQuiz()">
+  <div class="envelope" id="envelope">
     <div class="flap"><div class="crown">👑</div></div>
     <div class="star">⭐</div><div class="star2">✨</div>
     <div class="body-env">
@@ -113,10 +110,9 @@
       <small>De part dels Reis Mags</small>
     </div>
   </div>
-  <div class="tap" onclick="mostrarQuiz()">👆 Toca el sobre per obrir-lo</div>
+  <div class="tap" id="tapBtn">👆 Toca el sobre per obrir-lo</div>
 </div>
 
-<!-- TRIVIAL DE MÚSICA -->
 <div class="quiz-overlay" id="quizOverlay">
   <div class="quiz-card">
     <div style="font-size:36px">🎶 ⭐ 🎶</div>
@@ -133,21 +129,9 @@
 
 <script>
 const questions = [
-  {
-    q: "Quin instrument té 88 tecles?",
-    options: ["Piano", "Guitarra", "Flauta"],
-    answer: 0
-  },
-  {
-    q: "Quants músics hi ha en un trio?",
-    options: ["2", "3", "4"],
-    answer: 1
-  },
-  {
-    q: "Quin instrument sona més agut?",
-    options: ["Contrabaix", "Violí", "Bateria"],
-    answer: 1
-  }
+  { q: "Quin instrument té 88 tecles?", options: ["Piano", "Guitarra", "Flauta"], answer: 0 },
+  { q: "Quants músics hi ha en un trio?", options: ["2", "3", "4"], answer: 1 },
+  { q: "Quin instrument sona més agut?", options: ["Contrabaix", "Violí", "Bateria"], answer: 1 }
 ];
 
 let current = 0;
@@ -156,6 +140,8 @@ const qEl = document.getElementById('question');
 const optEl = document.getElementById('options');
 const msgEl = document.getElementById('msg');
 const progEl = document.getElementById('progress');
+const envelope = document.getElementById('envelope');
+const tapBtn = document.getElementById('tapBtn');
 
 function mostrarQuiz(){
   current = 0;
@@ -166,15 +152,16 @@ function mostrarQuiz(){
 
 function showQuestion(){
   const item = questions[current];
-  progEl.textContent = `Pregunta ${current+1} de 3`;
+  progEl.textContent = "Pregunta " + (current+1) + " de 3";
   qEl.textContent = item.q;
   msgEl.textContent = "";
   optEl.innerHTML = "";
   item.options.forEach((opt, i) => {
     const btn = document.createElement('button');
     btn.className = 'opt';
+    btn.type = 'button';
     btn.textContent = opt;
-    btn.onclick = () => check(i, btn);
+    btn.addEventListener('click', () => check(i, btn));
     optEl.appendChild(btn);
   });
 }
@@ -203,6 +190,9 @@ function obrir(){
   document.body.classList.add('open');
   if(navigator.vibrate) navigator.vibrate(80);
 }
+
+envelope.addEventListener('click', mostrarQuiz);
+tapBtn.addEventListener('click', mostrarQuiz);
 </script>
 </body>
 </html>
