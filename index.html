@@ -110,7 +110,7 @@ function check(i, btn){
 function lanzarConfeti(){
   const c = document.getElementById('confetti');
   c.innerHTML = ''; c.classList.add('show');
-  const colores = ['#FFD700','#E85D4B','#2e9e5b','#4A90E2','#FF6FB5','#FFFFFF'];
+  const colores = ['#FFD700','#FFC300','#FFEA8A','#D4AF37','#FFF3B0','#B8860B'];
   for(let i=0;i<120;i++){
     const p = document.createElement('div');
     p.className = 'confetti-piece';
@@ -125,6 +125,9 @@ function lanzarConfeti(){
 }
 function celebrar(){
   overlay.classList.remove('show');
+  // Amaguem el sobre ja, perquè no torni a aparèixer
+  document.getElementById('wrap').style.display = 'none';
+  document.body.style.background = '#0D1E30';
   lanzarConfeti();
   if(navigator.vibrate) navigator.vibrate([80,50,80]);
   setTimeout(obrir, 2600);
