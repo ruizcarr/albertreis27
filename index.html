@@ -43,9 +43,16 @@
   button.opt{display:block;width:100%;padding:14px;margin:8px 0;border:2px solid #eee;background:#FFF7E8;color:#1A1A1A;border-radius:14px;font-size:17px;font-weight:600;cursor:pointer}
   button.opt.correct{background:#2e9e5b;border-color:#2e9e5b;color:#fff} button.opt.wrong{background:#e74c3c;border-color:#e74c3c;color:#fff}
   #msg{min-height:24px;margin-top:10px;font-weight:700;color:#1A1A1A}
+  .confetti-container{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden;display:none}
+  .confetti-container.show{display:block}
+  .confetti-piece{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:caer 2.6s ease-in forwards}
+  @keyframes caer{
+    to{transform:translateY(110vh) rotate(720deg);opacity:.9}
+  }
 </style>
 </head>
 <body>
+<div class="confetti-container" id="confetti"></div>
 <div class="wrap" id="wrap">
   <div class="top">✦ Els Reis Mags ✦</div>
   <h1><span>👑👑👑</span><br>Per a l'Albert</h1>
@@ -97,8 +104,30 @@ function check(i, btn){
   const item = questions[current];
   if(i === item.answer){
     btn.classList.add('correct'); msgEl.textContent = "✅ Correcte!";
-    setTimeout(() => { current++; if(current < questions.length){ showQuestion(); } else { overlay.classList.remove('show'); obrir(); } }, 600);
+    setTimeout(() => { current++; if(current < questions.length){ showQuestion(); } else { celebrar(); } }, 600);
   } else { btn.classList.add('wrong'); msgEl.textContent = "❌ Aquesta no, prova una altra!"; }
+}
+function lanzarConfeti(){
+  const c = document.getElementById('confetti');
+  c.innerHTML = ''; c.classList.add('show');
+  const colores = ['#FFD700','#E85D4B','#2e9e5b','#4A90E2','#FF6FB5','#FFFFFF'];
+  for(let i=0;i<120;i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.background = colores[Math.floor(Math.random()*colores.length)];
+    p.style.animationDelay = (Math.random()*0.8) + 's';
+    p.style.animationDuration = (2 + Math.random()*1.2) + 's';
+    p.style.transform = 'rotate(' + (Math.random()*360) + 'deg)';
+    c.appendChild(p);
+  }
+  setTimeout(()=>{ c.classList.remove('show'); }, 3200);
+}
+function celebrar(){
+  overlay.classList.remove('show');
+  lanzarConfeti();
+  if(navigator.vibrate) navigator.vibrate([80,50,80]);
+  setTimeout(obrir, 2600);
 }
 function obrir(){ document.body.classList.add('open'); if(navigator.vibrate) navigator.vibrate(80); }
 envelope.addEventListener('click', mostrarQuiz);
